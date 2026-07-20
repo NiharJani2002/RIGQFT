@@ -151,6 +151,6 @@ If you use or build on this work, please cite the paper that motivated it:
 
 > Douglas, M. R., Hoback, S., Mei, A., & Nissim, R. (2026). *Formalization of QFT.* arXiv:2603.15770 [hep-th].
 
-And this repository (add your own link below):
+And this repository:
 
 > Jani, N. M. (2026). *Certified Numerics for Constructive QFT: Four Independent Extensions.* [https://github.com/NiharJani2002/RIGQFT]
