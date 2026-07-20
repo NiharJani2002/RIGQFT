@@ -1,0 +1,71 @@
+================================================================
+ CERTIFIED NEVANLINNA-PICK ANALYTIC CONTINUATION
+ Rigorous Euclidean-to-Minkowski pole recovery, benchmarked on
+ real PDG resonances. Independent of, and unrelated in code to,
+ Douglas et al. 2026 (arXiv:2603.15770) and its Lean/Mathlib
+ formalization.
+================================================================
+
+== Self-test A/B: Pick certificate on a correctly- vs incorrectly-signed
+   model Green's function (confirms the derived sign convention) ==
+  G(z)=1/(p-z)  [derived Nevanlinna sign]: Pick matrix PSD? YES (correct)  min eigenvalue=3.28506e-13
+  G(z)=1/(z-p)  [opposite sign, should FAIL]: Pick matrix PSD? NO (correct)  min eigenvalue=-1.94659e-05
+
+== Self-test C: exact pole recovery from clean synthetic data ==
+  true p = 500 - i*30
+  fitted p = 500 - i*30  (error: 0)
+
+== Real dataset: PDG resonance masses and widths (downloaded automatically) ==
+  rho(770) (PDG ID 113): M=775.26 MeV, Gamma=147.4 MeV  (Gamma/M=19.013%)
+  omega(782) (PDG ID 223): M=782.66 MeV, Gamma=8.68 MeV  (Gamma/M=1.10904%)
+  phi(1020) (PDG ID 333): M=1019.46 MeV, Gamma=4.249 MeV  (Gamma/M=0.416789%)
+  rho(1450) (PDG ID 100113): M=1465 MeV, Gamma=400 MeV  (Gamma/M=27.3038%)
+
+== Pole recovery from synthetic Euclidean-axis data, real PDG (M,Gamma) ==
+   (single-pole model G(z)=1/(p-z), p=M-i*Gamma/2; z sampled on the positive
+    imaginary axis at 8 points scaled to each resonance's own mass)
+
+-- rho(770) (PDG ID 113) (M=775.26, Gamma=147.4) --
+   noise=none (exact):  Pick PSD? YES (min eig=1.64095e-13)   recovered M=775.26 (err 0), Gamma=147.4 (err 2.84217e-14)
+   noise=0.010000% relative:  Pick PSD? YES (min eig=-1.22243e-13)   recovered M=775.231 (err 0.0293209), Gamma=147.426 (err 0.0262115)
+   noise=0.100000% relative:  Pick PSD? YES (min eig=-4.1859e-12)   recovered M=775.502 (err 0.242071), Gamma=147.504 (err 0.104498)
+
+-- omega(782) (PDG ID 223) (M=782.66, Gamma=8.68) --
+   noise=none (exact):  Pick PSD? YES (min eig=1.67488e-13)   recovered M=782.66 (err 0), Gamma=8.68 (err 8.88178e-15)
+   noise=0.010000% relative:  Pick PSD? YES (min eig=-1.51219e-12)   recovered M=782.636 (err 0.0240449), Gamma=8.68899 (err 0.00898924)
+   noise=0.100000% relative:  Pick PSD? YES (min eig=-4.91378e-10)   recovered M=782.492 (err 0.167917), Gamma=9.33766 (err 0.657665)
+
+-- phi(1020) (PDG ID 333) (M=1019.46, Gamma=4.249) --
+   noise=none (exact):  Pick PSD? YES (min eig=3.72185e-14)   recovered M=1019.46 (err 0), Gamma=4.249 (err 2.66454e-15)
+   noise=0.010000% relative:  Pick PSD? YES (min eig=-1.4042e-11)   recovered M=1019.41 (err 0.0548074), Gamma=4.2941 (err 0.0451004)
+   noise=0.100000% relative:  Pick PSD? NO (min eig=-1.38797e-09)   recovered M=1020.12 (err 0.663763), Gamma=5.43958 (err 1.19058) [Pick certificate FAILED -- data statistically inconsistent with any
+                          causal continuation at this noise level; repaired
+                          Pick matrix min eigenvalue after clipping: -0.000000]
+
+-- rho(1450) (PDG ID 100113) (M=1465, Gamma=400) --
+   noise=none (exact):  Pick PSD? YES (min eig=6.07985e-14)   recovered M=1465 (err 0), Gamma=400 (err 5.68434e-14)
+   noise=0.010000% relative:  Pick PSD? YES (min eig=4.59834e-14)   recovered M=1465.09 (err 0.0883485), Gamma=400.2 (err 0.200447)
+   noise=0.100000% relative:  Pick PSD? YES (min eig=-3.69191e-12)   recovered M=1465.86 (err 0.864881), Gamma=401.488 (err 1.48828)
+
+================================================================
+ WHAT THIS DEMONSTRATES, IN ONE PARAGRAPH:
+ The original paper names the OS reconstruction theorem --
+ Euclidean data back to genuine real-time physics -- as their
+ literal next target, and is candid that it isn't formalized
+ yet. This program cannot formalize it either. What it shows is
+ that the CONSISTENCY QUESTION underneath reconstruction (is
+ this Euclidean data even compatible with SOME causal real-time
+ theory?) has a clean, checkable, century-old classical answer
+ (Pick, 1917), that the answer correctly flags real, exact data
+ as consistent and correctly flags a sign error or too much
+ noise as inconsistent, and that when it IS consistent, the
+ actual real-time physics -- a resonance's mass and width --
+ comes back out correctly, for real PDG particles.
+================================================================
+ Total runtime: 0.425493 s
+
+[log]
+[data] downloaded real PDG data from https://raw.githubusercontent.com/scikit-hep/particle/main/src/particle/data/particle2026.csv (4/4 target resonances found), and verified the electron mass against its
+       known CODATA value before trusting the rest of the file.
+
+Full report written to ext4_nevanlinna_results.txt
